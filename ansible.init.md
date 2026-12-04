@@ -17,6 +17,10 @@ pipx ensurepath
 
 ansible --version
 
+## upgrade ansible (optional)
+pipx upgrade ansible
+pipx runpip ansible install --upgrade cryptography
+
 ## install git
 apt install -y git
 git config --global user.name ""
