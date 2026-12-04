@@ -1,0 +1,26 @@
+---
+common_timezone: Asia/Jakarta
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - btop
+  - tmux
+  - jq
+  - unzip
+  - zip
+  - rsync
+  - dnsutils
+  - net-tools
+  - traceroute
+  - ca-certificates
+  - gnupg
+common_directories:
+  - /opt
+  - /srv
+common_user_directory: "{{ ansible_facts.user_dir }}"
+common_user_directories:
+  - apps
+  - data

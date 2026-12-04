@@ -1,0 +1,4 @@
+---
+- import_playbook: 01_common.yml
+- import_playbook: 02_docker.yml
+- import_playbook: 03_portainer_agent.yml

@@ -1,0 +1,13 @@
+---
+- name: Setup Common package
+  hosts: all
+  become: true
+  gather_facts: false
+
+  pre_tasks:
+    - name: Gather facts from connection user
+      ansible.builtin.setup:
+      become: false
+
+  roles:
+    - common
