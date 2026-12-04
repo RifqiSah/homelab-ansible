@@ -1,0 +1,24 @@
+---
+- name: Create app directory
+  ansible.builtin.file:
+    path: "{{ portainer_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write .env
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ portainer_dir }}/.env"
+    mode: "0600"
+  no_log: true
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ portainer_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ portainer_dir }}"
+    state: present

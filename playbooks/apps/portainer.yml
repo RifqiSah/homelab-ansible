@@ -1,0 +1,5 @@
+---
+- name: Setup Portainer
+  hosts: portainer_servers
+  roles:
+    - portainer

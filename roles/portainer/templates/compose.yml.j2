@@ -1,0 +1,22 @@
+services:
+  portainer:
+    image: portainer/portainer-ce:{{ portainer_version }}
+    container_name: portainer
+    restart: always
+    ports:
+      - "{{ portainer_edge_port }}:8000"
+      - "{{ portainer_http_port }}:9000"
+    environment:
+      AGENT_SECRET: ${AGENT_SECRET}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+    networks:
+      - {{ portainer_network }}
+
+volumes:
+  data:
+
+networks:
+  {{ portainer_network }}:
+    external: true
