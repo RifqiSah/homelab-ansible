@@ -1,4 +1,4 @@
-# run on Debian 13 LCX
+# run on Debian 13 LXC
 
 ## update locale
 apt update && apt install -y locales
