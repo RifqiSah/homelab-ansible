@@ -1,5 +1,5 @@
 ---
 - name: Setup Docker
-  hosts: docker
+  hosts: docker_servers
   roles:
     - docker

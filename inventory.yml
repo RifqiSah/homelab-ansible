@@ -25,7 +25,7 @@ all:
     # minecraft:
     #   ansible_host: 192.168.10.200
   children:
-    docker:
+    docker_servers:
       hosts:
         # minerva:
         # apollo:
@@ -36,7 +36,10 @@ all:
         # warp-local-a:
         # warp-local-b:
         # minecraft:
-    portainer_agent:
+    portainer_servers:
+      hosts:
+        # minerva:
+    portainer_agent_servers:
       hosts:
         # minerva:
         # apollo:
