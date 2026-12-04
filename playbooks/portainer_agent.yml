@@ -1,0 +1,5 @@
+---
+- name: Setup Portainer agent
+  hosts: portainer_agent
+  roles:
+    - portainer_agent
