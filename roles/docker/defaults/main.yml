@@ -3,3 +3,7 @@ docker_daemon_config:
   log-opts:
     max-size: "10m"
     max-file: "5"
+
+docker_networks:
+  - name: apps-network
+  - name: monitor-network
