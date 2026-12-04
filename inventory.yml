@@ -36,3 +36,14 @@ all:
         # warp-local-a:
         # warp-local-b:
         # minecraft:
+    portainer_agent:
+      hosts:
+        # minerva:
+        # apollo:
+        # aether:
+        forgejo:
+        # warp:
+        # samba:
+        # warp-local-a:
+        # warp-local-b:
+        # minecraft:

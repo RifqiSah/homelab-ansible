@@ -1,0 +1,5 @@
+---
+portainer_agent_version: "2.45.4"
+portainer_agent_port: 9001
+portainer_agent_dir: /opt/portainer-agent
+portainer_agent_secret: "{{ vault_portainer_agent_secret }}"

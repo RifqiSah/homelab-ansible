@@ -1,0 +1,24 @@
+---
+- name: Create agent directory
+  ansible.builtin.file:
+    path: "{{ portainer_agent_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write .env with agent secret
+  ansible.builtin.copy:
+    dest: "{{ portainer_agent_dir }}/.env"
+    content: "AGENT_SECRET={{ portainer_agent_secret }}\n"
+    mode: "0600"
+  no_log: true
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ portainer_agent_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start Portainer agent
+  community.docker.docker_compose_v2:
+    project_src: "{{ portainer_agent_dir }}"
+    state: present
