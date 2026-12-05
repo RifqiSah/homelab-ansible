@@ -7,3 +7,5 @@ docker_daemon_config:
 docker_networks:
   - name: apps-network
   - name: monitor-network
+
+docker_apt_suite: "{{ ansible_facts['distribution_release'] }}"

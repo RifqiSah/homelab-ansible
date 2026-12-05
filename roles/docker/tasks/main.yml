@@ -29,7 +29,8 @@
     suites: "{{ ansible_distribution_release }}"
     components: stable
     architectures: "{{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' }}"
-    signed_by: /etc/apt/keyrings/docker.asc
+    signed_by: /etc/apt/keyrings/docker.
+    suites: "{{ docker_apt_suite }}"
     state: present
 
 - name: Install Docker packages
