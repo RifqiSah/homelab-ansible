@@ -2,53 +2,45 @@ all:
   vars:
     ansible_user: root
   hosts:
-    # minerva:
-    #   ansible_host: 192.168.10.101
-    # apollo:
-    #   ansible_host: 192.168.10.102
-    # aether:
-    #   ansible_host: 192.168.10.103
-    # gitea:
-    #   ansible_host: 192.168.10.104
+    minerva:
+      ansible_host: 192.168.10.101
+    apollo:
+      ansible_host: 192.168.10.102
+    aether:
+      ansible_host: 192.168.10.103
+    gitea:
+      ansible_host: 192.168.10.104
     forgejo:
       ansible_host: 192.168.10.105
-    # runner:
-    #   ansible_host: 192.168.10.106
-    # warp:
-    #   ansible_host: 192.168.10.107
-    # samba:
-    #   ansible_host: 192.168.10.108
-    # warp-local-a:
-    #   ansible_host: 192.168.10.110
-    # warp-local-b:
-    #   ansible_host: 192.168.10.111
-    # minecraft:
-    #   ansible_host: 192.168.10.200
+    runner:
+      ansible_host: 192.168.10.106
+    warp:
+      ansible_host: 192.168.10.107
+    samba:
+      ansible_host: 192.168.10.108
+    warp-local-a:
+      ansible_host: 192.168.10.110
+    warp-local-b:
+      ansible_host: 192.168.10.111
+    minecraft:
+      ansible_host: 192.168.10.200
   children:
     docker_servers:
       hosts:
-        # minerva:
-        # apollo:
-        # aether:
+        minerva:
+        apollo:
+        aether:
         forgejo:
-        # warp:
-        # samba:
-        # warp-local-a:
-        # warp-local-b:
-        # minecraft:
+        warp:
     portainer_servers:
       hosts:
-        # minerva:
+        minerva:
     portainer_agent_servers:
       hosts:
-        # apollo:
-        # aether:
+        apollo:
+        aether:
         forgejo:
-        # warp:
-        # samba:
-        # warp-local-a:
-        # warp-local-b:
-        # minecraft:
+        warp:
     database_servers:
       hosts:
-        # minerva:
+        minerva:
