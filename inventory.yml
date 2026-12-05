@@ -41,7 +41,6 @@ all:
         # minerva:
     portainer_agent_servers:
       hosts:
-        # minerva:
         # apollo:
         # aether:
         forgejo:
