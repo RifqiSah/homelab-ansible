@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:{{ mysql_version }}
+    container_name: db_mysql
+    restart: always
+    ports:
+      - "{{ mysql_port }}:3306"
+    env_file:
+      - "./.env"
+    volumes:
+      - "{{ mysql_data_dir }}:/var/lib/mysql"
+      - ./mysql.cnf:/etc/mysql/conf.d/mysql.cnf:ro
+    networks:
+      - {{ mysql_network }}
+
+networks:
+  {{ mysql_network }}:
+    external: true

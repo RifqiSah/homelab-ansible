@@ -1,0 +1,13 @@
+---
+mysql_version: "8.4.5"
+mysql_dir: "{{ apps_base_dir }}/mysql"
+mysql_data_dir: "{{ apps_data_dir }}/mysql-data"
+mysql_backup_dir: "{{ apps_data_dir }}/mysql-backup"
+mysql_backup_keep_days: 30
+
+mysql_port: 3306
+mysql_network: apps-network
+
+mysql_root_password: "{{ vault_mysql_root_password }}"
+mysql_user_username: "local"
+mysql_user_password: "{{ vault_mysql_user_password }}"

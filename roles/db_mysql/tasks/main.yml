@@ -1,0 +1,60 @@
+---
+- name: Create app directory
+  ansible.builtin.file:
+    path: "{{ mysql_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create data directory
+  ansible.builtin.file:
+    path: "{{ mysql_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create backup directory
+  ansible.builtin.file:
+    path: "{{ mysql_backup_dir }}"
+    state: directory
+    mode: "0750"
+
+- name: Write .env
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ mysql_dir }}/.env"
+    mode: "0600"
+  no_log: true
+
+- name: Copy MySQL config
+  ansible.builtin.copy:
+    src: mysql.cnf
+    dest: "{{ mysql_dir }}/mysql.cnf"
+    mode: "0644"
+
+- name: Copy backup script
+  ansible.builtin.template:
+    src: backup.sh.j2
+    dest: "{{ mysql_dir }}/backup.sh"
+    mode: "0750"
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ mysql_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ mysql_dir }}"
+    state: present
+
+- name: Install cron
+  ansible.builtin.apt:
+    name: cron
+    state: present
+
+- name: Schedule MySQL backup
+  ansible.builtin.cron:
+    name: "mysql backup"
+    minute: "0"
+    hour: "0"
+    job: "{{ mysql_dir }}/backup.sh >> {{ mysql_backup_dir }}/backup.log 2>&1"

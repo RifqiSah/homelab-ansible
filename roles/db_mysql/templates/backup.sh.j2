@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+BACKUP_DIR="{{ mysql_backup_dir }}"
+OUT="${BACKUP_DIR}/backup-$(date +%Y%m%d).sql.gz"
+
+docker exec db_mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --all-databases --single-transaction --routines --events --triggers' | gzip > "${OUT}.tmp"
+mv "${OUT}.tmp" "${OUT}"
+
+find "${BACKUP_DIR}" -name 'backup-*.sql.gz' -mtime +{{ mysql_backup_keep_days }} -delete

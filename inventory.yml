@@ -49,3 +49,6 @@ all:
         # warp-local-a:
         # warp-local-b:
         # minecraft:
+    database_servers:
+      hosts:
+        # minerva:
