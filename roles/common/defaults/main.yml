@@ -39,4 +39,6 @@ common_packages:
 
 common_directories:
   - /opt
+  - /opt/apps
   - /srv
+  - /srv/data
