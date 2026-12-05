@@ -1,5 +1,5 @@
 ---
-mysql_version: "8.4.5"
+mysql_version: "{{ mysql_base_version }}"
 mysql_dir: "{{ apps_base_dir }}/mysql"
 mysql_data_dir: "{{ apps_data_dir }}/mysql-data"
 mysql_backup_dir: "{{ apps_data_dir }}/mysql-backup"

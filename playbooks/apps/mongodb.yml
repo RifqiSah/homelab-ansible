@@ -1,0 +1,5 @@
+---
+- name: Setup MongoDB
+  hosts: database_servers
+  roles:
+    - db_mongodb

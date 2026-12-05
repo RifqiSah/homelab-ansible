@@ -1,0 +1,18 @@
+var status = rs.status();
+if (status.ok === 1) {
+  print("RS_ALREADY_INITIATED");
+} else if (status.codeName === "NotYetInitialized") {
+  var res = rs.initiate({
+    _id: "{{ mongodb_replset_name }}",
+    members: [{ _id: 0, host: "{{ mongodb_rs_host }}:{{ mongodb_port }}" }]
+  });
+  if (res.ok === 1) {
+    print("RS_INITIATED");
+  } else {
+    printjson(res);
+    quit(1);
+  }
+} else {
+  printjson(status);
+  quit(1);
+}

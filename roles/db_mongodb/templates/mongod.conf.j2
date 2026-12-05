@@ -1,0 +1,14 @@
+systemLog:
+  logAppend: true
+  verbosity: 0
+  component:
+    command:
+      verbosity: 2
+
+storage:
+  wiredTiger:
+    engineConfig:
+      cacheSizeGB: 0.6
+
+replication:
+  replSetName: {{ mongodb_replset_name }}

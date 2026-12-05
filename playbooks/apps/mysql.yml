@@ -1,5 +1,5 @@
 ---
-- name: Setup Mysql
+- name: Setup MySQL
   hosts: database_servers
   roles:
-    - mysql
+    - db_mysql
