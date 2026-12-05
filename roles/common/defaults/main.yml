@@ -40,9 +40,3 @@ common_packages:
 common_directories:
   - /opt
   - /srv
-
-common_user_directory: "{{ ansible_facts.user_dir }}"
-
-common_user_directories:
-  - apps
-  - data

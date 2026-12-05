@@ -1,5 +1,5 @@
 ---
-portainer_agent_version: "2.45.4-alpine"
+portainer_agent_version: "{{ portainer_base_version }}"
 portainer_agent_port: 9001
-portainer_agent_dir: /opt/portainer-agent
+portainer_agent_dir: "{{ apps_base_dir }}/portainer-agent"
 portainer_agent_secret: "{{ vault_portainer_agent_secret }}"

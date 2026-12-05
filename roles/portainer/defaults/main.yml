@@ -1,7 +1,7 @@
 ---
-portainer_version: "2.45.4-alpine"
+portainer_version: "{{ portainer_base_version }}"
 portainer_http_port: 5000    # host -> container 9000
 portainer_edge_port: 5001    # host -> container 8000
-portainer_dir: /opt/portainer
+portainer_dir: "{{ apps_base_dir }}/portainer"
 portainer_network: apps-network
 portainer_secret: "{{ vault_portainer_agent_secret }}"
