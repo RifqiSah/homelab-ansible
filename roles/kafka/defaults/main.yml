@@ -1,0 +1,16 @@
+---
+kafka_dir: "{{ apps_base_dir }}/kafka"
+# kafka_data_dir: "{{ apps_data_dir }}/kafka-data"
+
+kafka_confluent_version: "7.2.1"
+kafka_ui_version: "latest"
+
+kafka_network: apps-network
+kafka_advertised_host: "{{ ansible_host }}"
+kafka_ui_port: 81
+
+kafka_log_retention_hours: 168 # 7 days
+kafka_log_retention_bytes: 1073741824
+kafka_log_segment_bytes: 268435456
+
+# kafka_uid: 1000 # user "appuser"

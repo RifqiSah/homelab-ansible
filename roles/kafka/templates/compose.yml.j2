@@ -1,0 +1,79 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:{{ kafka_confluent_version }}
+    hostname: zookeeper
+    container_name: kafka_zookeeper
+    restart: unless-stopped
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOO_AUTOPURGE_PURGEINTERVAL: 24
+      ZOO_AUTOPURGE_SNAPRETAINCOUNT: 10
+    networks:
+      - {{ kafka_network }}
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_log:/var/lib/zookeeper/log
+      - zookeeper_secret:/etc/zookeeper/secrets
+
+  kafka:
+    image: confluentinc/cp-server:{{ kafka_confluent_version }}
+    hostname: kafka
+    container_name: kafka
+    restart: unless-stopped
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "9997:9997"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://{{ kafka_advertised_host }}:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_CONFLUENT_LICENSE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_CONFLUENT_BALANCER_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_JMX_PORT: 9997
+      KAFKA_JMX_HOSTNAME: kafka
+      KAFKA_LOG_RETENTION_HOURS: {{ kafka_log_retention_hours }}
+      KAFKA_LOG_RETENTION_BYTES: {{ kafka_log_retention_bytes }}
+      KAFKA_LOG_SEGMENT_BYTES: {{ kafka_log_segment_bytes }}
+    networks:
+      - {{ kafka_network }}
+    volumes:
+      - kafka_log:/var/lib/kafka/log
+      - kafka_data:/var/lib/kafka/data
+      - kafka_secret:/etc/kafka/secrets
+
+  kafka-ui:
+    container_name: kafka_ui
+    image: provectuslabs/kafka-ui:{{ kafka_ui_version }}
+    restart: unless-stopped
+    ports:
+      - "{{ kafka_ui_port }}:8080"
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_METRICS_PORT: 9997
+    networks:
+      - {{ kafka_network }}
+
+volumes:
+  zookeeper_data:
+  zookeeper_log:
+  zookeeper_secret:
+  kafka_log:
+  kafka_data:
+  kafka_secret:
+
+networks:
+  {{ kafka_network }}:
+    external: true

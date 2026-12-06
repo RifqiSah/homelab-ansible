@@ -1,0 +1,17 @@
+---
+- name: Create app directory
+  ansible.builtin.file:
+    path: "{{ kafka_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ kafka_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ kafka_dir }}"
+    state: present
