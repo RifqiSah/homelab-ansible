@@ -50,3 +50,6 @@ all:
     redis_servers:
       hosts:
         minerva:
+    kafka_servers:
+      hosts:
+        minerva:
