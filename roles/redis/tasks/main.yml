@@ -1,0 +1,29 @@
+---
+- name: Create app directory
+  ansible.builtin.file:
+    path: "{{ redis_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create redis data directory
+  ansible.builtin.file:
+    path: "{{ redis_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create redis-insight data directory
+  ansible.builtin.file:
+    path: "{{ redis_insight_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ redis_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ redis_dir }}"
+    state: present

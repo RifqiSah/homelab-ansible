@@ -1,0 +1,6 @@
+user default off
+user {{ redis_cluster_master_user }} on >{{ redis_cluster_master_password }} ~* +psync +replconf +ping +auth
+
+user {{ redis_cluster_admin_user }} on >{{ redis_cluster_admin_password }} ~* +@all
+user readonly on >{{ redis_cluster_readonly_password }} ~* +@read
+user writeonly on >{{ redis_cluster_writeonly_password }} ~* +@write

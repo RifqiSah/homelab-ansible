@@ -1,0 +1,12 @@
+---
+redis_dir: "{{ apps_base_dir }}/redis"
+redis_data_dir: "{{ apps_data_dir }}/redis-data"
+redis_insight_data_dir: "{{ apps_data_dir }}/redis-insight-data"
+
+redis_network: "apps-network"
+
+redis_version: "{{ redis_base_version }}"
+redis_port: 6379
+
+redis_insight_version: "latest"
+redis_insight_port: 6380

@@ -1,0 +1,13 @@
+bind 0.0.0.0
+protected-mode no
+
+appendonly yes
+
+cluster-enabled yes
+cluster-config-file nodes.conf
+cluster-node-timeout 5000
+cluster-announce-ip {{ redis_cluster_announce_ip }}
+
+aclfile /usr/local/etc/redis/users.acl
+masteruser {{ redis_cluster_master_user }}
+masterauth {{ redis_cluster_master_password }}

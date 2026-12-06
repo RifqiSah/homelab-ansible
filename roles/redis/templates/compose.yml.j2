@@ -1,0 +1,28 @@
+services:
+  redis:
+    image: redis:{{ redis_version }}
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "{{ redis_port }}:6379"
+    volumes:
+      - "{{ redis_data }}:/data"
+    networks:
+      - {{ redis_network }}
+
+  redisinsight:
+    image: redis/redisinsight:{{ redis_insight_version }}
+    container_name: redis-insight
+    ports:
+      - "{{ redis_insight_port }}:5540"
+    volumes:
+      - "{{ redis_insight_data }}:/data"
+    restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - {{ redis_network }}
+
+networks:
+  {{ redis_network }}:
+    external: true

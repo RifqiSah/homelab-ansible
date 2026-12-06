@@ -1,0 +1,29 @@
+services:
+{% for port in redis_cluster_ports %}
+  redis-{{ port }}:
+    image: redis:{{ redis_cluster_version }}
+    container_name: redis-{{ port }}
+    restart: unless-stopped
+    ports:
+      - "{{ port }}:{{ port }}"
+      - "{{ port + redis_cluster_bus_offset }}:{{ port + redis_cluster_bus_offset }}"
+    volumes:
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+      - ./users.acl:/usr/local/etc/redis/users.acl
+      - {{ redis_cluster_data_dir }}/{{ port }}:/data
+    command:
+      - redis-server
+      - /usr/local/etc/redis/redis.conf
+      - --port
+      - "{{ port }}"
+      - --cluster-announce-port
+      - "{{ port }}"
+      - --cluster-announce-bus-port
+      - "{{ port + redis_cluster_bus_offset }}"
+    networks:
+      - {{ redis-network }}
+
+{% endfor %}
+networks:
+  {{ redis-network }}:
+    driver: bridge

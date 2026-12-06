@@ -1,0 +1,5 @@
+---
+- name: Setup Redis
+  hosts: redis_servers
+  roles:
+    - redis

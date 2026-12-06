@@ -1,0 +1,23 @@
+---
+redis_cluster_dir: "{{ apps_base_dir }}/redis-cluster"
+redis_cluster_data_dir: "{{ apps_data_dir }}/redis-cluster-data"
+
+redis-network: "redis"
+
+redis_cluster_version: "{{ redis_cluster_base_version }}"
+redis_cluster_ports: [7000, 7001, 7002, 7003, 7004, 7005]
+redis_cluster_bus_offset: 10000
+redis_cluster_replicas: 1
+redis_cluster_announce_ip: "{{ ansible_host }}"
+
+redis_cluster_master_user: "{{ vault_redis_cluster_master_user }}"
+redis_cluster_master_password: "{{ vault_redis_cluster_master_password }}"
+redis_cluster_admin_user: "{{ vault_redis_cluster_admin_user }}"
+redis_cluster_admin_password: "{{ vault_redis_cluster_admin_password }}"
+redis_cluster_readonly_password: "{{ vault_redis_cluster_readonly_password }}"
+redis_cluster_writeonly_password: "{{ vault_redis_cluster_writeonly_password }}"
+
+redis_cluster_cli: >-
+  docker exec -e REDISCLI_AUTH={{ redis_cluster_admin_password | quote }}
+  redis-{{ redis_cluster_ports[0] }}
+  redis-cli -p {{ redis_cluster_ports[0] }} --user {{ redis_cluster_admin_user }}

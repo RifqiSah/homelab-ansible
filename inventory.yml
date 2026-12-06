@@ -47,3 +47,6 @@ all:
     database_servers:
       hosts:
         minerva:
+    redis_servers:
+      hosts:
+        minerva:

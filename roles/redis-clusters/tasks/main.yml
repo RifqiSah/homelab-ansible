@@ -1,0 +1,70 @@
+---
+- name: Create app directory
+  ansible.builtin.file:
+    path: "{{ redis_cluster_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create data directories
+  ansible.builtin.file:
+    path: "{{ redis_cluster_data_dir }}/{{ item }}"
+    state: directory
+    owner: "999"
+    group: "999"
+    mode: "0750"
+  loop: "{{ redis_cluster_ports }}"
+
+- name: Render redis.conf
+  ansible.builtin.template:
+    src: redis.conf.j2
+    dest: "{{ redis_cluster_dir }}/redis.conf"
+    owner: "999"
+    group: "999"
+    mode: "0600"
+  no_log: true
+
+- name: Render ACL file
+  ansible.builtin.template:
+    src: users.acl.j2
+    dest: "{{ redis_cluster_dir }}/users.acl"
+    owner: "999"
+    group: "999"
+    mode: "0600"
+  no_log: true
+
+- name: Render compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ redis_cluster_dir }}/compose.yml"
+    mode: "0644"
+
+- name: Start stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ redis_cluster_dir }}"
+    state: present
+
+- name: Check cluster membership
+  ansible.builtin.command: "{{ redis_cluster_cli }} cluster info"
+  register: redis_cluster_info
+  until: redis_cluster_info.rc == 0
+  retries: 15
+  delay: 2
+  changed_when: false
+  no_log: true
+
+- name: Create cluster (only on fresh nodes)
+  ansible.builtin.command: >-
+    {{ redis_cluster_cli }} --cluster create
+    {{ redis_cluster_ports | map('string') | map('regex_replace', '^', redis_cluster_announce_ip ~ ':') | join(' ') }}
+    --cluster-replicas {{ redis_cluster_replicas }} --cluster-yes
+  when: "'cluster_known_nodes:1' in redis_cluster_info.stdout"
+  no_log: true
+
+- name: Wait for cluster_state ok
+  ansible.builtin.command: "{{ redis_cluster_cli }} cluster info"
+  register: redis_cluster_ready
+  until: "'cluster_state:ok' in redis_cluster_ready.stdout"
+  retries: 30
+  delay: 2
+  changed_when: false
+  no_log: true
