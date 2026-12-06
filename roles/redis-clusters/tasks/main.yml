@@ -5,15 +5,6 @@
     state: directory
     mode: "0755"
 
-- name: Create data directories
-  ansible.builtin.file:
-    path: "{{ redis_cluster_data_dir }}/{{ item }}"
-    state: directory
-    owner: "999"
-    group: "999"
-    mode: "0750"
-  loop: "{{ redis_cluster_ports }}"
-
 - name: Render redis.conf
   ansible.builtin.template:
     src: redis.conf.j2

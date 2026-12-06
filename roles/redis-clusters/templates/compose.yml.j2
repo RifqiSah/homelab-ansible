@@ -10,7 +10,7 @@ services:
     volumes:
       - ./redis.conf:/usr/local/etc/redis/redis.conf
       - ./users.acl:/usr/local/etc/redis/users.acl
-      - {{ redis_cluster_data_dir }}/{{ port }}:/data
+      - data-{{ port }}:/data
     command:
       - redis-server
       - /usr/local/etc/redis/redis.conf
@@ -24,6 +24,12 @@ services:
       - {{ redis-network }}
 
 {% endfor %}
+
+volumes:
+{% for port in redis_cluster_ports %}
+  data-{{ port }}:
+{% endfor %}
+
 networks:
   {{ redis-network }}:
     driver: bridge
