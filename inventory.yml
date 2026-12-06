@@ -41,6 +41,9 @@ all:
         aether:
         forgejo:
         warp:
+    tunnel_servers:
+      hosts:
+        minerva:
     database_servers:
       hosts:
         minerva:

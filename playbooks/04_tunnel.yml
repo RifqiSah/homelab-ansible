@@ -1,0 +1,5 @@
+---
+- name: Setup Docker
+  hosts: tunnel_servers
+  roles:
+    - tunnel

@@ -8,4 +8,4 @@ mongodb_network: apps-network
 mongodb_memlimit: "1536m"
 
 mongodb_replset_name: rs0
-mongodb_rs_host: 192.168.10.101
+mongodb_rs_host: "{{ ansible_host }}"

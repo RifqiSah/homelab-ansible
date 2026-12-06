@@ -1,0 +1,12 @@
+---
+tunnel_dns_server: 192.168.10.101
+tunnel_dir: "{{ apps_base_dir }}/tunnel"
+
+tunnel_twingate_version: "latest"
+tunnel_twingate_loglevel: 3
+tunnel_twingate_network: "{{ vault_tunnel_twingate_network }}"
+tunnel_twingate_access_token: "{{ vault_tunnel_twingate_access_token }}"
+tunnel_twingate_refresh_token: "{{ vault_tunnel_twingate_refresh_token }}"
+
+tunnel_cloudflare_version: "latest"
+tunnel_cloudflare_token: "{{ vault_tunnel_cloudflare_token }}"

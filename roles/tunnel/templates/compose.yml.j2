@@ -1,0 +1,22 @@
+services:
+  twingate:
+    image: "twingate/connector:{{ tunnel_twingate_version }}"
+    container_name: tunnel_twingate
+    restart: always
+    pull_policy: always
+    environment:
+      - TWINGATE_NETWORK=${TWINGATE_NETWORK}
+      - TWINGATE_ACCESS_TOKEN=${TWINGATE_ACCESS_TOKEN}
+      - TWINGATE_REFRESH_TOKEN=${TWINGATE_REFRESH_TOKEN}
+      - TWINGATE_LOG_LEVEL={{ tunnel_twingate_loglevel }}
+      - DNS_SERVER={{ tunnel_dns_server }}
+
+  cloudflare:
+    image: "cloudflare/cloudflared:{{ tunnel_cloudflare_version }}"
+    container_name: tunnel_cloudflare
+    restart: always
+    pull_policy: always
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TOKEN}
+    network_mode: host
